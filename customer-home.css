@@ -1,0 +1,12 @@
+.customer-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.customer-shortcut,.customer-home-offer{display:flex;align-items:center;gap:11px;min-width:0;border:1px solid var(--line);border-radius:15px;padding:13px;background:white}
+.customer-shortcut:hover{border-color:#e9ab80;background:#fffafa}
+.customer-shortcut>span:nth-child(2),.customer-home-offer>div{flex:1;min-width:0}
+.customer-shortcut strong,.customer-shortcut small{display:block}
+.customer-shortcut small{color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.customer-shortcut-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:#ffeada;color:#a2410c}
+.customer-home-section,.customer-home-offer{margin-top:clamp(24px,4vw,42px)}
+.customer-home-offer{background:#fff6ed;border-color:#f5dec9;flex-wrap:wrap}
+.customer-home-offer h2{font-size:1.08rem;margin:0}
+
+@media(max-width:720px){.customer-shortcuts{grid-template-columns:1fr}}
