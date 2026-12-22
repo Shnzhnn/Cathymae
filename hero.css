@@ -1,0 +1,106 @@
+.cinema-hero {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 94svh;
+  padding: clamp(110px, 15vh, 155px) 0 clamp(70px, 10vh, 109px);
+  border-radius: 0 0 clamp(22px, 5vw, 64px) clamp(22px, 5vw, 64px);
+  background: #1a110d;
+  color: #fffaf3;
+}
+.cinema-hero-grid.wrap { width:calc(100% - 2 * clamp(16px, 3vw, 52px)); }
+.cinema-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(5px, 3vw, 52px);
+}
+.hero-background,.hero-background-pan,.hero-background-layer,.hero-background-shade { position:absolute; inset:0; pointer-events:none; }
+.hero-background { z-index:-3; overflow:hidden; }
+.hero-background-pan { inset:-12% 0; }
+.hero-background-layer img { width:100%; height:100%; object-fit:cover; object-position:64% 48%; animation:hero-kitchen-zoom 24s ease-out both; }
+.hero-background-shade { background:linear-gradient(90deg,#100b08fa 0%,#170d09e8 26%,#1c100aaa 49%,#26120b28 78%,#180d0980),linear-gradient(180deg,#0b0705b8,transparent 30%,transparent 74%,#130b07c9); }
+.cinema-hero-copy { position:relative; z-index:2; min-width:0; }
+.cinema-hero-copy .hero-label { color:#ffc18d; gap:10px; font-size:clamp(.63rem, 1vw, .77rem); letter-spacing:.16em; }
+.cinema-hero-copy .hero-label > span { width:23px; height:1px; border-radius:0; }
+.hero-copy-window { position:relative; }
+.hero-slide-copy h1 { font-size:clamp(2.5rem, 5.55vw, 6.25rem); line-height:1.015; letter-spacing:-.048em; font-weight:850; margin:21px 0 12px; }
+.hero-title-mask { display:block; overflow:hidden; padding:0 .1em .08em 0; }
+.hero-title-mask > span { display:block; }
+.hero-accent { color:#ff9a47; }
+.hero-slide-copy p { color:#f4e5d8; max-width:44ch; min-height:3.4em; font-size:clamp(.94rem, 1.4vw, 1.13rem); line-height:1.55; }
+.cinema-hero-actions { margin-top:23px; gap:12px; }
+.cinema-hero-actions .btn { padding-inline:clamp(12px,2vw,24px); min-height:48px; }
+.cinema-hero-actions .secondary { background:#1a0e0a40; color:white; border-color:#fff9; }
+.cinema-hero-actions .secondary:hover { background:#fff1; border-color:#fff; }
+.cinema-hero :focus-visible { outline-color:#ffb97d; outline-offset:4px; }
+.hero-food-stage { position:relative; isolation:isolate; height:clamp(340px, 43vw, 580px); min-width:0; }
+.hero-food-light { position:absolute; inset:1% -6% 4%; background:radial-gradient(ellipse at 52% 49%,#ffa04452,transparent 66%); z-index:-1; pointer-events:none; }
+.hero-food-light::after { content:""; position:absolute; width:45%; height:52%; left:33%; top:0; background:radial-gradient(ellipse at 52% 68%,#ffd3b02e,transparent 68%); filter:blur(14px); animation:hero-steam 7s ease-in-out infinite; }
+@keyframes hero-steam { 0%,100% {opacity:.28;transform:translate(0,15px) scale(.92)} 50% {opacity:.75;transform:translate(-9px,-10px) scale(1.12)} }
+.hero-food-tilt { position:absolute; inset:2% -8% 5% -3%; z-index:1; pointer-events:none; }
+.hero-food-layer { position:absolute; inset:0; display:grid; place-items:center; }
+.hero-food-cutout { width:82%; height:84%; object-fit:contain; filter:drop-shadow(0 23px 18px #0c0504bd); animation:foodie-hover 5s ease-in-out infinite; user-select:none; }
+.hero-shadow-slot { position:absolute; inset:auto 8% 9% 14%; height:26px; z-index:0; pointer-events:none; }
+.hero-food-shadow { display:block; width:100%; height:100%; border-radius:50%; background:#0b0502; filter:blur(16px); animation:foodie-shadow 5s ease-in-out infinite; }
+.hero-ingredients { position:absolute; inset:0; pointer-events:none; z-index:2; }
+.hero-ingredient-position { position:absolute; }
+.ingredient-position-0 { top:11%; left:7%; }
+.ingredient-position-1 { top:62%; right:-1%; }
+.ingredient-position-2 { bottom:17%; left:5%; }
+.ingredient-position-3 { top:13%; right:11%; }
+.hero-ingredient { display:block; width:clamp(8px,1.15vw,17px); aspect-ratio:1; border-radius:50%; background:#d76c31; box-shadow:0 5px 14px #12090470; animation:foodie-hover 4.3s ease-in-out infinite; }
+.ingredient-position-1 .hero-ingredient { animation-duration:5.7s; animation-delay:-.8s; }
+.ingredient-position-2 .hero-ingredient { animation-duration:6.6s; animation-delay:-1.7s; }
+.ingredient-position-3 .hero-ingredient { animation-duration:7s; animation-delay:-2s; }
+.ingredient-leaf { width:clamp(19px,2.4vw,34px); border-radius:88% 3% 85% 5%; aspect-ratio:1.45; rotate:-18deg; background:linear-gradient(150deg,#a0ba49 14%,#668827 57%,#557322 60%,#7b9b39); }
+.ingredient-tomato { aspect-ratio:1.15; background:radial-gradient(circle at 30% 25%,#ffb986,#e95537 64%,#c13725); }
+.ingredient-pepper { border-radius:30% 62% 46% 56%; background:#b4532f; }
+.ingredient-sesame { aspect-ratio:1.8; rotate:36deg; background:#f7cc83; }
+.ingredient-cheese { width:clamp(11px,1.8vw,24px); border-radius:3px; aspect-ratio:1.5; rotate:21deg; background:linear-gradient(145deg,#ffcc7a,#d88232); }
+.hero-slide-controls { display:flex; align-items:center; gap:5px; width:max-content; margin-top:15px; }
+.hero-slide-dot,.hero-pause { display:grid; place-items:center; min-width:36px; height:44px; border:0; color:#fff7ed; background:transparent; border-radius:8px; padding:0; cursor:pointer; }
+.hero-slide-dot:hover,.hero-pause:hover { background:#fff2; }
+.hero-slide-track { position:relative; display:block; overflow:hidden; width:17px; height:3px; background:#f8e1d07d; border-radius:10px; }
+.hero-slide-dot[aria-pressed="true"] .hero-slide-track { width:25px; background:#fdab6885; }
+.hero-slide-track > span { display:block; height:100%; background:#ffae6d; transform-origin:left; }
+.hero-scroll-notch { position:absolute; left:50%; bottom:-1px; z-index:4; display:grid; justify-items:center; align-content:end; width:124px; height:47px; translate:-50% 0; background:#fff; border-radius:62px 62px 0 0 / 47px 47px 0 0; }
+.hero-scroll-button { display:grid; place-items:center; width:44px; height:44px; margin-bottom:3px; border-radius:50%; border:1px solid #eab890; color:#7b360d; background:#fff7ed; transition:background .2s; }
+.hero-scroll-button:hover { background:#ffe8d2; }
+.hero-scroll-button svg { animation:hero-scroll-bob 2.4s ease-in-out infinite; }
+#food-categories { scroll-margin-top:calc(82px + 1rem); }
+.landing-categories .category { opacity:0; translate:0 12px; }
+.landing-categories[data-revealed="true"] .category { animation:foodie-category .53s cubic-bezier(.22,1,.36,1) var(--category-delay,0s) both; }
+.landing-categories .category:nth-child(2) { --category-delay:.055s; }
+.landing-categories .category:nth-child(3) { --category-delay:.11s; }
+.landing-categories .category:nth-child(4) { --category-delay:.165s; }
+.landing-categories .category:nth-child(5) { --category-delay:.22s; }
+.landing-categories .category:nth-child(6) { --category-delay:.275s; }
+.landing-categories .category:nth-child(7) { --category-delay:.33s; }
+.landing-categories .category:nth-child(n+8) { --category-delay:.385s; }
+@keyframes hero-kitchen-zoom { from {transform:scale(1)} to {transform:scale(1.11)} }
+@keyframes foodie-hover { 0%,100% {transform:translateY(6px) rotate(-1.5deg)} 50% {transform:translateY(-10px) rotate(1.5deg)} }
+@keyframes foodie-shadow { 0%,100% {transform:scaleX(.92);opacity:.62} 50% {transform:scaleX(1.05);opacity:.36} }
+@keyframes hero-scroll-bob { 0%,100% {transform:translateY(-2px)} 50% {transform:translateY(3px)} }
+@keyframes foodie-category { from {translate:0 12px;opacity:0} to {translate:0 0;opacity:1} }
+@media(max-width:760px) {
+  .cinema-hero { min-height:92svh; align-items:start; padding-top:114px; padding-bottom:57px; }
+  .cinema-hero-grid { grid-template-columns:1fr; gap:0; }
+  .hero-slide-copy h1 { font-size:clamp(2.1rem,9vw,4.5rem); margin:14px 0 8px; }
+  .hero-slide-copy p { min-height:0; }
+  .cinema-hero-actions { margin-top:15px; gap:8px; }
+  .hero-slide-controls { margin-top:4px; }
+  .hero-food-stage { width:min(100%,480px); justify-self:center; height:clamp(220px,62vw,410px); margin-top:2px; }
+  .hero-background-shade { background:linear-gradient(180deg,#110b08df 0%,#160d0ad9 43%,#23100b60 75%,#120a07a6),linear-gradient(90deg,#120a078c,transparent 80%); }
+  .hero-background-layer img { object-position:62% center; }
+  .hero-food-tilt { inset:0 0 4%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-background-layer img,.hero-food-light::after,.hero-food-cutout,.hero-ingredient,.hero-food-shadow,.hero-scroll-button svg,.landing-categories[data-revealed] .category { animation:none!important; }
+  .landing-categories .category { opacity:1; translate:none; }
+  .hero-food-shadow { opacity:.48; }
+}
+

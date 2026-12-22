@@ -1,0 +1,25 @@
+.delivery-map { display:grid; gap:12px; }
+.delivery-map h2 { margin:0; }
+.delivery-map-tag { flex:none; padding:4px 9px; border-radius:99px; background:#fff0e4; color:#8a3a07; font-size:.72rem; font-weight:800; }
+.delivery-map-canvas { position:relative; overflow:hidden; border:1px solid #e2e5de; border-radius:16px; background:#f2f0eb; isolation:isolate; }
+.delivery-map-scene { position:relative; transition:transform .22s ease; }
+.delivery-map-scene > svg { display:block; width:100%; height:auto; }
+.delivery-map-scene text { fill:#4d6352; font:650 16px system-ui,sans-serif; paint-order:stroke; stroke:#f9f8f3; stroke-width:4px; stroke-linejoin:round; }
+.delivery-map-scene .map-street-label { fill:#535c6a; }
+.delivery-map-scene .map-water-label { fill:#386978; }
+.delivery-map-pin,.delivery-map-rider { position:absolute; display:grid; place-items:center; width:clamp(25px,5vw,35px); aspect-ratio:1; translate:-50% -50%; border:2px solid white; border-radius:50%; color:white; box-shadow:0 3px 9px #18284242; }
+.delivery-map-pin.pickup { background:#8b451c; }
+.delivery-map-pin.dropoff { background:#23634e; }
+.delivery-map-rider { z-index:1; width:clamp(29px,6vw,40px); background:#162c51; outline:4px solid #457be64d; }
+.delivery-map-rider.is-moving { transition:left .32s linear,top .32s linear; }
+.delivery-map-controls { position:absolute; right:8px; bottom:8px; display:grid; background:white; border:1px solid #dfe3e9; border-radius:9px; overflow:hidden; box-shadow:0 2px 8px #18284228; }
+.delivery-map-controls button { display:grid; place-items:center; width:32px; height:32px; }
+.delivery-map-controls button + button { border-top:1px solid #edf0f4; }
+.delivery-map-controls button:hover:not(:disabled) { background:#edf4ff; }
+.delivery-map-controls button:focus-visible { outline-offset:-3px; }
+.delivery-map-legend { display:flex; flex-wrap:wrap; gap:6px 14px; color:#374151; font-size:.77rem; }
+.delivery-map-legend span { display:inline-flex; align-items:center; gap:5px; }
+.delivery-map-legend svg { color:#254d91; }
+.delivery-map-summary { flex-wrap:wrap; }
+.delivery-map-note { font-size:.74rem; }
+@media(prefers-reduced-motion:reduce) { .delivery-map-scene { transition:none; } }
